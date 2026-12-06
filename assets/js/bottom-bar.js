@@ -10,14 +10,14 @@
       '<div class="bb-l">Scroll to navigate</div>' +
       '<div class="bb-c">' +
         '<span class="bb-c-desktop">' +
-          '<a href="legal.html">Legal Information</a> — ' +
+          '<a href="/legal">Legal Information</a> — ' +
           '<a href="https://canis44.com" target="_blank" rel="noopener">Website by CANIS44.com</a>' +
         '</span>' +
         '<a class="bb-c-mobile" href="https://canis44.com" target="_blank" rel="noopener">Website by CANIS44.com</a>' +
       '</div>' +
       '<div class="bb-r">' +
         '<span class="bb-r-desktop">&copy; 2026</span>' +
-        '<a class="bb-r-mobile" href="legal.html">Legal Information</a>' +
+        '<a class="bb-r-mobile" href="/legal">Legal Information</a>' +
       '</div>' +
     '</div>';
 

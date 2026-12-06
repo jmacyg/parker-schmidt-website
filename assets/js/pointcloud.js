@@ -143,12 +143,12 @@
     return /\.mp4(\?.*)?$/i.test(url || '');
   }
   var PROJECT_URLS = [
-    (inProjects ? '../' : '') + 'projects/srixon-obsessed.html',
-    (inProjects ? '../' : '') + 'projects/dodge.html',
-    (inProjects ? '../' : '') + 'projects/on.html',
-    (inProjects ? '../' : '') + 'projects/willett.html',
-    (inProjects ? '../' : '') + 'projects/bolt.html',
-    (inProjects ? '../' : '') + 'projects/noahkahan.html'
+    '/projects/srixon-obsessed',
+    '/projects/dodge',
+    '/projects/on',
+    '/projects/willett',
+    '/projects/bolt',
+    '/projects/noahkahan'
   ];
   // Preload all project thumbnails so transitions never show a stale
   // image while the next one is still fetching. Without this, fast
