@@ -122,6 +122,7 @@
   var status      = document.getElementById('status');
   var thumbWrap   = document.getElementById('thumb-wrap');
   var thumbImg    = document.getElementById('thumb-img');
+  var thumbVideo  = document.getElementById('thumb-video');
   var thumbLink   = document.getElementById('thumb-link');
   var workRows    = document.querySelectorAll('#project-table .work-row');
 
@@ -133,14 +134,21 @@
     'https://pub-eda9762ae69b42e8a6152cd19a5cc486.r2.dev/Dodge/dodge2.gif',
     'https://pub-eda9762ae69b42e8a6152cd19a5cc486.r2.dev/On%20Running/Cover-Homepage-RacefortheFeeling.gif',
     'https://pub-eda9762ae69b42e8a6152cd19a5cc486.r2.dev/Willett/willett1.gif',
-    'https://pub-eda9762ae69b42e8a6152cd19a5cc486.r2.dev/Bolt/bolt1.gif'
+    'https://pub-eda9762ae69b42e8a6152cd19a5cc486.r2.dev/Bolt/bolt1.gif',
+    'https://pub-eda9762ae69b42e8a6152cd19a5cc486.r2.dev/Kahan/Cover-Homepage-TheGreatDivide-1440.mp4'
   ];
+  // .mp4 entries in THUMB_URLS render through the <video> twin of the
+  // preview <img> (GIF/WebP quality collapsed on this long dark clip).
+  function isVideoThumb(url) {
+    return /\.mp4(\?.*)?$/i.test(url || '');
+  }
   var PROJECT_URLS = [
     (inProjects ? '../' : '') + 'projects/srixon-obsessed.html',
     (inProjects ? '../' : '') + 'projects/dodge.html',
     (inProjects ? '../' : '') + 'projects/on.html',
     (inProjects ? '../' : '') + 'projects/willett.html',
-    (inProjects ? '../' : '') + 'projects/bolt.html'
+    (inProjects ? '../' : '') + 'projects/bolt.html',
+    (inProjects ? '../' : '') + 'projects/noahkahan.html'
   ];
   // Preload all project thumbnails so transitions never show a stale
   // image while the next one is still fetching. Without this, fast
@@ -148,6 +156,7 @@
   // project's thumb (cached) before the new one arrives over the
   // network. We hold onto the Image objects to keep them in cache.
   var THUMB_PRELOAD = THUMB_URLS.map(function (url) {
+    if (isVideoThumb(url)) return null; // videos load via the <video> element
     var img = new Image();
     img.src = url;
     return img;
@@ -271,6 +280,7 @@
     // ground truth — no coordinate-system guessing.
     function pickRedVertices() {
       var n = positions.length / 3;
+      var NP = workRows.length; // one red marker per project row
       var worldM = points.matrixWorld;
       var projM  = camera.projectionMatrix;
       var viewM  = camera.matrixWorldInverse;
@@ -332,15 +342,15 @@
       console.log('[pickRedVertices] maxCov=' + maxCov + ' minCov=' + minCov +
                   ' candidates=' + candidates.length);
 
-      if (candidates.length < 5) {
-        // Fallback: just take the 5 vertices on the brightest tiles
+      if (candidates.length < NP) {
+        // Fallback: just take the brightest-tile vertices
         candidates = [];
         for (var q = 0; q < n; q++) if (visible[q]) candidates.push(q);
         candidates.sort(function (a, b) { return coverage[tileOf[b]] - coverage[tileOf[a]]; });
-        return candidates.slice(0, 5);
+        return candidates.slice(0, NP);
       }
 
-      // Spread the 5 picks across the visible bright mass via farthest-point
+      // Spread the picks across the visible bright mass via farthest-point
       // sampling in screen space. Seed with the brightest candidate.
       var seed = candidates[0];
       for (var s = 1; s < candidates.length; s++) {
@@ -353,7 +363,7 @@
         var dx = sx[ct] - sx[seed], dy = sy[ct] - sy[seed];
         minDist[t] = Math.sqrt(dx*dx + dy*dy);
       }
-      while (chosen.length < 5) {
+      while (chosen.length < NP) {
         var best = -1, bestD = -1;
         for (var u = 0; u < candidates.length; u++) {
           if (minDist[u] > bestD) { bestD = minDist[u]; best = u; }
@@ -442,9 +452,9 @@
     function updateBanner() {
       if (!placementBanner) return;
       var labels = ['DODGE [001]','SRIXON [002]','WILLETT [004]','NIKE [005]','BOLT [007]'];
-      var next = placementPicks.length < 5 ? labels[placementPicks.length] : '';
+      var next = placementPicks.length < workRows.length ? labels[placementPicks.length] : '';
       placementBanner.innerHTML =
-        'PLACEMENT MODE — CLICK TO PLACE MARKER ' + (placementPicks.length + 1) + ' / 5' +
+        'PLACEMENT MODE — CLICK TO PLACE MARKER ' + (placementPicks.length + 1) + ' / ' + workRows.length +
         (next ? '<br>NEXT: ' + next : '') +
         '<br><span style="opacity:0.6">PRESS M TO CANCEL</span>';
     }
@@ -457,7 +467,7 @@
       RED_VERTEX_INDICES = [];
       placementBanner = makeBanner();
       updateBanner();
-      console.log('[placement] entered placement mode — click 5 times');
+      console.log('[placement] entered placement mode — click ' + workRows.length + ' times');
     }
     function exitPlacementMode() {
       placementMode = false;
@@ -465,7 +475,7 @@
         placementBanner.parentNode.removeChild(placementBanner);
         placementBanner = null;
       }
-      if (placementPicks.length === 5) {
+      if (placementPicks.length === workRows.length) {
         RED_VERTEX_INDICES = placementPicks.slice();
         console.log('[placement] DONE — copy this line into pointcloud.js:');
         console.log('var RED_VERTEX_INDICES = [' + placementPicks.join(', ') + '];');
@@ -519,9 +529,9 @@
       }
       placementPicks.push(idx);
       redMarkers.push(addMarker(idx));
-      console.log('[placement] picked vertex', idx, '(' + placementPicks.length + '/5)');
+      console.log('[placement] picked vertex', idx, '(' + placementPicks.length + '/' + workRows.length + ')');
       updateBanner();
-      if (placementPicks.length >= 5) exitPlacementMode();
+      if (placementPicks.length >= workRows.length) exitPlacementMode();
     }, true);
     // ============================================================
 
@@ -579,8 +589,8 @@
     }
 
     // ===== INTERACTIVE MODE =====
-    // STATE_COUNT = 1 overview + 5 projects = 6
-    var STATE_COUNT = 6;
+    // STATE_COUNT = 1 overview + one state per project row
+    var STATE_COUNT = 1 + workRows.length;
     var currentState = 0, targetState = 0;
     var transitionProgress = 1;
     var fromCamPos = new THREE.Vector3();
@@ -739,6 +749,10 @@
       transitionElapsed = 0;
       previewReady = false;
       if (thumbWrap) thumbWrap.classList.remove('visible');
+      if (thumbVideo && !thumbVideo.paused) thumbVideo.pause();
+      // Kick off the incoming thumb's fetch/decode NOW, so it runs in
+      // parallel with the camera flight instead of starting on arrival.
+      prepareThumb(newState);
     }
 
     // Gate that goes false at the start of every transition and only
@@ -750,6 +764,73 @@
     // flips back to true once the new project's preview thumbnail has
     // decoded and faded in.
     var previewReady = true;
+
+    // Incoming-thumb preparation. startTransition kicks the next
+    // project's GIF src + decode off at the START of the flight, so the
+    // ~1.2s camera move hides the decode. The reveal fires when BOTH the
+    // camera has arrived and the decode has finished — whichever
+    // happens last triggers it.
+    var thumbPendingState = -1; // state whose thumb is being prepared
+    var thumbDecoded = false;   // decode finished for thumbPendingState
+
+    function prepareThumb(state) {
+      if (state <= 0 || !thumbImg) { thumbPendingState = -1; return; }
+      var idx = state - 1;
+      if (thumbLink) thumbLink.href = PROJECT_URLS[idx];
+      var url = THUMB_URLS[idx];
+      thumbPendingState = state;
+      thumbDecoded = false;
+      var forState = state;
+      var done = function () {
+        // Superseded by a newer transition mid-flight — that newer
+        // prepareThumb call owns the gate now, so do nothing here.
+        if (forState !== thumbPendingState) return;
+        thumbDecoded = true;
+        maybeRevealThumb();
+      };
+      if (isVideoThumb(url) && thumbVideo) {
+        if (thumbVideo.getAttribute('src') !== url) {
+          thumbVideo.setAttribute('src', url);
+          thumbVideo.load();
+        }
+        if (thumbVideo.readyState >= 2) { // first frame already available
+          done();
+        } else {
+          var onReady = function () {
+            thumbVideo.removeEventListener('loadeddata', onReady);
+            thumbVideo.removeEventListener('error', onReady);
+            done();
+          };
+          thumbVideo.addEventListener('loadeddata', onReady);
+          thumbVideo.addEventListener('error', onReady);
+        }
+      } else if (thumbImg.decode) {
+        thumbImg.src = url;
+        thumbImg.decode().then(done).catch(done);
+      } else {
+        thumbImg.src = url;
+        done();
+      }
+    }
+
+    function maybeRevealThumb() {
+      if (!thumbDecoded) return;
+      if (currentState !== thumbPendingState || transitionProgress < 1) return;
+      var useVideo = isVideoThumb(THUMB_URLS[thumbPendingState - 1]) && thumbVideo;
+      if (thumbImg) thumbImg.style.display = useVideo ? 'none' : 'block';
+      if (thumbVideo) {
+        thumbVideo.style.display = useVideo ? 'block' : 'none';
+        if (useVideo) {
+          thumbVideo.currentTime = 0;
+          var p = thumbVideo.play();
+          if (p && p.catch) p.catch(function () {});
+        } else if (!thumbVideo.paused) {
+          thumbVideo.pause();
+        }
+      }
+      if (thumbWrap) thumbWrap.classList.add('visible');
+      previewReady = true;
+    }
 
     // Trackpad inertial scrolling fires wheel events for ~1-1.5s after the
     // user's fingers leave the surface, with steadily decreasing deltaY.
@@ -900,7 +981,29 @@
     // cycle currently points at.
     var idlePreview = document.getElementById('idle-preview');
     var idlePreviewImg = document.getElementById('idle-preview-img');
+    var idlePreviewVideo = document.getElementById('idle-preview-video');
     var idlePreviewShownIndex = -1; // last index the tile was placed for
+
+    // Route a thumb URL to the tile's <img> or <video>, mirroring the
+    // main preview's dual-element handling.
+    function setIdlePreviewMedia(url) {
+      var useVideo = isVideoThumb(url) && idlePreviewVideo;
+      if (idlePreviewImg) {
+        idlePreviewImg.style.display = useVideo ? 'none' : 'block';
+        if (!useVideo) idlePreviewImg.src = url;
+      }
+      if (idlePreviewVideo) {
+        idlePreviewVideo.style.display = useVideo ? 'block' : 'none';
+        if (useVideo) {
+          if (idlePreviewVideo.getAttribute('src') !== url) {
+            idlePreviewVideo.setAttribute('src', url);
+            idlePreviewVideo.load();
+          }
+        } else if (!idlePreviewVideo.paused) {
+          idlePreviewVideo.pause();
+        }
+      }
+    }
 
     // Parking spots — one per project index. As the idle cycle advances,
     // the tile hops to spot[idleCycleIndex] so it never camps on a single
@@ -925,7 +1028,7 @@
     }
 
     if (idlePreview && idlePreviewImg && THUMB_URLS.length > 0) {
-      idlePreviewImg.src = THUMB_URLS[0];
+      setIdlePreviewMedia(THUMB_URLS[0]);
       idlePreviewShownIndex = 0;
       placeIdlePreview(0);
     }
@@ -943,7 +1046,7 @@
       if (idleActive &&
           idleCycleIndex !== idlePreviewShownIndex &&
           THUMB_URLS[idleCycleIndex]) {
-        if (idlePreviewImg) idlePreviewImg.src = THUMB_URLS[idleCycleIndex];
+        setIdlePreviewMedia(THUMB_URLS[idleCycleIndex]);
         placeIdlePreview(idleCycleIndex);
         idlePreviewShownIndex = idleCycleIndex;
       }
@@ -952,6 +1055,17 @@
       // translucent even at full zoom, matching the original design.
       var op = idleActive ? idleDriftBell * 0.78 : 0;
       idlePreview.style.opacity = op.toFixed(3);
+
+      // A video tile only spends decode cycles while it is actually
+      // visible: play on fade-in, pause once fully faded out.
+      if (idlePreviewVideo && idlePreviewVideo.style.display !== 'none') {
+        if (op > 0.01 && idlePreviewVideo.paused) {
+          var ipp = idlePreviewVideo.play();
+          if (ipp && ipp.catch) ipp.catch(function () {});
+        } else if (op <= 0.01 && !idlePreviewVideo.paused) {
+          idlePreviewVideo.pause();
+        }
+      }
     }
 
     // Cache every marker's base size so we can pulse whichever one the
@@ -1012,33 +1126,11 @@
         if (transitionProgress >= 1 && currentState !== targetState) {
           currentState = targetState;
           if (currentState > 0) {
-            var idx = currentState - 1;
-            if (thumbLink) thumbLink.href = PROJECT_URLS[idx];
             if (thumbImg) {
-              thumbImg.src = THUMB_URLS[idx];
-              // Wait for the new image to actually be decoded and
-              // ready to paint before fading in the preview. Without
-              // this, fast scrolls reveal the old src for a frame or
-              // two while the new one is still decoding.
-              //
-              // Always flip previewReady true when this resolves,
-              // even if the user has since moved on — otherwise a
-              // stale decode would leave the scroll gate stuck shut.
-              // Only call classList.add if we are still on the same
-              // project, so a slow decode can't make an old preview
-              // pop up over a newer one.
-              var pendingIdx = idx;
-              var reveal = function () {
-                if (pendingIdx === currentState - 1 && thumbWrap) {
-                  thumbWrap.classList.add('visible');
-                }
-                previewReady = true;
-              };
-              if (thumbImg.decode) {
-                thumbImg.decode().then(reveal).catch(reveal);
-              } else {
-                reveal();
-              }
+              // src + decode were kicked off in startTransition; if the
+              // decode already finished this reveals immediately,
+              // otherwise the decode callback reveals when it lands.
+              maybeRevealThumb();
             } else {
               if (thumbWrap) thumbWrap.classList.add('visible');
               previewReady = true;
@@ -1152,6 +1244,30 @@
         startTransition(idx + 1);
       });
     });
+
+    // Hover-to-fly (pointer devices only): dwelling on a row flies the
+    // camera to that project, mirroring the click behaviour. The short
+    // dwell delay stops a cursor sweeping across the list from firing
+    // a transition for every row it crosses; touch devices are
+    // unaffected (no hover there).
+    if (window.matchMedia && window.matchMedia('(hover: hover)').matches) {
+      var hoverTimer = null;
+      var HOVER_DWELL_MS = 160;
+      workRows.forEach(function (row) {
+        row.addEventListener('mouseenter', function () {
+          clearTimeout(hoverTimer);
+          var idx = parseInt(row.dataset.idx, 10);
+          hoverTimer = setTimeout(function () {
+            if (currentState === idx + 1 || targetState === idx + 1) return;
+            noteInteraction();
+            startTransition(idx + 1);
+          }, HOVER_DWELL_MS);
+        });
+        row.addEventListener('mouseleave', function () {
+          clearTimeout(hoverTimer);
+        });
+      });
+    }
 
     // Soft interaction signals: any mouse movement or keypress also resets
     // the idle timer (so the pulse/drift hint never overlaps with an

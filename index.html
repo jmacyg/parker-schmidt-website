@@ -167,7 +167,8 @@
       overflow: hidden;
       background: #000;
     }
-    #idle-preview img {
+    #idle-preview img,
+    #idle-preview video {
       width: 100%;
       height: 100%;
       object-fit: cover;
@@ -228,6 +229,7 @@
   <div id="idle-preview" aria-hidden="true">
     <div class="ip-frame">
       <img id="idle-preview-img" alt="" />
+      <video id="idle-preview-video" muted loop playsinline preload="none" aria-hidden="true" style="display:none"></video>
       <span class="ip-bracket ip-tl"></span>
       <span class="ip-bracket ip-tr"></span>
       <span class="ip-bracket ip-bl"></span>
@@ -251,34 +253,40 @@
   <!-- Bottom-left: project table -->
   <div id="project-table">
     <div class="work-row" data-idx="0" data-lat="35.6764° N" data-lng="139.6500° E">
-      <div class="wc wc-num">[004]</div>
+      <div class="wc wc-num">[005]</div>
       <div class="wc wc-client">SRIXON</div>
       <div class="wc wc-title">OBSESSED WITH IT</div>
       <div class="wc wc-coord"><span class="coord-lat">35.6764&deg; N</span><span class="coord-sep">&nbsp;&nbsp;</span><span class="coord-lng">139.6500&deg; E</span></div>
     </div>
     <div class="work-row" data-idx="1" data-lat="40.7128° N" data-lng="74.0060° W">
-      <div class="wc wc-num">[002]</div>
+      <div class="wc wc-num">[004]</div>
       <div class="wc wc-client">DODGE</div>
       <div class="wc wc-title">NO MATTER</div>
       <div class="wc wc-coord"><span class="coord-lat">40.7128&deg; N</span><span class="coord-sep">&nbsp;&nbsp;&nbsp;</span><span class="coord-lng">74.0060&deg; W</span></div>
     </div>
     <div class="work-row" data-idx="2" data-lat="40.0150° N" data-lng="105.2700° W">
-      <div class="wc wc-num">[001]</div>
+      <div class="wc wc-num">[002]</div>
       <div class="wc wc-client">ON RUNNING</div>
       <div class="wc wc-title">RACE FOR THE FEELING</div>
       <div class="wc wc-coord"><span class="coord-lat">40.0150&deg; N</span><span class="coord-sep">&nbsp;&nbsp;</span><span class="coord-lng">105.2700&deg; W</span></div>
     </div>
     <div class="work-row" data-idx="3" data-lat="34.0549° N" data-lng="118.2426° W">
-      <div class="wc wc-num">[005]</div>
+      <div class="wc wc-num">[006]</div>
       <div class="wc wc-client">WILLETT</div>
       <div class="wc wc-title">CM-G1</div>
       <div class="wc wc-coord"><span class="coord-lat">34.0549&deg; N</span><span class="coord-sep">&nbsp;&nbsp;</span><span class="coord-lng">118.2426&deg; W</span></div>
     </div>
     <div class="work-row" data-idx="4" data-lat="59.4370° N" data-lng="24.7536° E">
-      <div class="wc wc-num">[010]</div>
+      <div class="wc wc-num">[011]</div>
       <div class="wc wc-client">BOLT</div>
       <div class="wc wc-title">THE LAZY ONES</div>
       <div class="wc wc-coord"><span class="coord-lat">59.4370&deg; N</span><span class="coord-sep">&nbsp;&nbsp;&nbsp;</span><span class="coord-lng">24.7536&deg; E</span></div>
+    </div>
+    <div class="work-row" data-idx="5" data-lat="36.1627° N" data-lng="86.7816° W">
+      <div class="wc wc-num">[001]</div>
+      <div class="wc wc-client">NOAH KAHAN</div>
+      <div class="wc wc-title">THE GREAT DIVIDE</div>
+      <div class="wc wc-coord"><span class="coord-lat">36.1627&deg; N</span><span class="coord-sep">&nbsp;&nbsp;&nbsp;</span><span class="coord-lng">86.7816&deg; W</span></div>
     </div>
   </div>
 
@@ -286,6 +294,7 @@
   <div id="thumb-wrap">
     <a id="thumb-link" href="#" target="_self">
       <img id="thumb-img" alt="">
+      <video id="thumb-video" muted loop playsinline preload="none" aria-hidden="true"></video>
       <span class="bracket br-tl"></span>
       <span class="bracket br-tr"></span>
       <span class="bracket br-bl"></span>

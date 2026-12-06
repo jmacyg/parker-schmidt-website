@@ -198,6 +198,28 @@
       margin-bottom: 100px;
       border-top: .5px solid rgba(255,255,255,0.08);
     }
+
+    /* Collapsible sections (Awards / Press): only the first 5 rows show
+       until the visitor expands the list. */
+    .tile-collapse.collapsed > .tile:nth-child(n+6) { display: none; }
+    .tile-more {
+      display: block;
+      width: 100%;
+      text-align: left;
+      background: none;
+      border: none;
+      border-bottom: .5px solid rgba(255,255,255,0.08);
+      padding: 14px 8px;
+      margin: 0 -8px;
+      font-family: 'Courier New', monospace;
+      font-size: 10px;
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+      cursor: pointer;
+      transition: color .12s;
+    }
+    .tile-more:hover { color: rgba(255,255,255,0.95); }
     .tile {
       display: grid;
       /* Column 3 (the right-hand "sub" value) starts at exactly the
@@ -484,14 +506,14 @@
       <div class="bio-intro-right">
         <div class="bio-eyebrow">Representation</div>
         <div class="bio-rep">
-          <a class="bio-rep-row" href="mailto:charlotte@canadacanada.com"><span>United States</span><span>Canada</span></a>
+          <a class="bio-rep-row" href="mailto:ellie@canadacanada.com"><span>United States</span><span>Canada</span></a>
+          <a class="bio-rep-row" href="mailto:marta.bobic@canadacanada.com"><span>United Kingdom</span><span>Canada</span></a>
           <a class="bio-rep-row" href="mailto:patrick@bwgtbld.tv"><span>Germany</span><span>BWGTBLD</span></a>
           <a class="bio-rep-row" href="mailto:etienne.proux@wanda.fr"><span>France</span><span>Wanda</span></a>
           <a class="bio-rep-row" href="mailto:jencrabb@thesweetshop.tv"><span>Asia</span><span>Sweetshop</span></a>
-          <a class="bio-rep-row" href="mailto:daniel@tarotpictures.se"><span>Scandinavia</span><span>Tarot</span></a>
+          <a class="bio-rep-row" href="mailto:fm@blonde.inc"><span>Scandinavia</span><span>Blonde</span></a>
           <a class="bio-rep-row" href="mailto:cam@prodbydenim.com"><span>Canada</span><span>Denim</span></a>
           <a class="bio-rep-row" href="mailto:Harrison@mojave.productions"><span>Australia</span><span>Mojave</span></a>
-          <a class="bio-rep-row" href="mailto:peter@hovnfilms.com"><span>Austria</span><span>Hovn</span></a>
           <a class="bio-rep-row" href="mailto:scott@equalsmgmt.com"><span>Intl</span><span>Equals Mgmt</span></a>
           <a class="bio-rep-row" href="https://houseofspoils.com/collections/all-prints/artist-parker-schmidt" target="_blank" rel="noopener"><span>Gallery</span><span>House of Spoils</span></a>
         </div>
@@ -507,31 +529,32 @@
 
     <!-- ============= AWARDS ============= -->
     <div class="bio-eyebrow">Awards</div>
-    <div class="tile-grid">
-      <div class="tile"><div class="tile-num">[A01]</div><div class="tile-label">ADC One Club Winner</div><div class="tile-sub">Young Guns 23</div></div>
-      <div class="tile"><div class="tile-num">[A02]</div><div class="tile-label">CM-G1 — Willett</div><div class="tile-sub">Vimeo Staff Pick 2025</div></div>
-      <div class="tile"><div class="tile-num">[A03]</div><div class="tile-label">Next Generation Award — Shortlist</div><div class="tile-sub">Berlin Commercial 2025</div></div>
-      <div class="tile"><div class="tile-num">[A04]</div><div class="tile-label">Experimental, Bowl of Life — Shortlist</div><div class="tile-sub">Berlin Commercial 2025</div></div>
-      <div class="tile"><div class="tile-num">[A05]</div><div class="tile-label">New Director of the Year — Nominee</div><div class="tile-sub">Shots Americas Award 2025</div></div>
-      <div class="tile"><div class="tile-num">[A06]</div><div class="tile-label">Best Emerging Filmmaker — Winner</div><div class="tile-sub">One Club One Screen 2024</div></div>
-      <div class="tile"><div class="tile-num">[A07]</div><div class="tile-label">Best Experimental Film — Winner</div><div class="tile-sub">One Club One Screen 2024</div></div>
-      <div class="tile"><div class="tile-num">[A08]</div><div class="tile-label">Passion Project — Shortlist</div><div class="tile-sub">Young Director Award 2024</div></div>
-      <div class="tile"><div class="tile-num">[A09]</div><div class="tile-label">Motion/Film Craft, Passion Project — Bronze Cube</div><div class="tile-sub">ADC Awards 2024</div></div>
-      <div class="tile"><div class="tile-num">[A10]</div><div class="tile-label">Bowl of Life</div><div class="tile-sub">NOWNESS Picks</div></div>
-      <div class="tile"><div class="tile-num">[A11]</div><div class="tile-label">Passion Project, Best Cinematography — Shortlist</div><div class="tile-sub">Berlin Commercial 2024</div></div>
-      <div class="tile"><div class="tile-num">[A12]</div><div class="tile-label">Passion Project, Best Direction — Official Selection</div><div class="tile-sub">Berlin Commercial 2024</div></div>
-      <div class="tile"><div class="tile-num">[A13]</div><div class="tile-label">Best Sport Film</div><div class="tile-sub">Santa Monica International Film Awards</div></div>
-      <div class="tile"><div class="tile-num">[A14]</div><div class="tile-label">Best Skateboard Film</div><div class="tile-sub">Mountain &amp; Adventure Film Festival</div></div>
-      <div class="tile"><div class="tile-num">[A15]</div><div class="tile-label">Official Selection</div><div class="tile-sub">Tokyo Shorts</div></div>
-      <div class="tile"><div class="tile-num">[A16]</div><div class="tile-label">Official Selection</div><div class="tile-sub">Brussels International Film Festival</div></div>
-      <div class="tile"><div class="tile-num">[A17]</div><div class="tile-label">Official Selection</div><div class="tile-sub">Portuguese Surf Film Festival</div></div>
-      <div class="tile"><div class="tile-num">[A18]</div><div class="tile-label">Official Selection</div><div class="tile-sub">Sport Film Festival Rotterdam</div></div>
-      <div class="tile"><div class="tile-num">[A19]</div><div class="tile-label">Official Selection</div><div class="tile-sub">Los Angeles Cinematography Awards</div></div>
+    <div class="tile-grid tile-collapse collapsed">
+      <div class="tile"><div class="tile-num">[A01]</div><div class="tile-label">MTV Video Music Awards 'Best Alternative Music Video' — Nomination</div><div class="tile-sub">Noah Kahan 'The Great Divide'</div></div>
+      <div class="tile"><div class="tile-num">[A02]</div><div class="tile-label">ADC One Club Winner</div><div class="tile-sub">Young Guns 23</div></div>
+      <div class="tile"><div class="tile-num">[A03]</div><div class="tile-label">Vimeo Staff Pick 2025</div><div class="tile-sub">CM-G1 — Willett</div></div>
+      <div class="tile"><div class="tile-num">[A04]</div><div class="tile-label">Next Generation Award — Shortlist</div><div class="tile-sub">Berlin Commercial 2025</div></div>
+      <div class="tile"><div class="tile-num">[A05]</div><div class="tile-label">Experimental, Bowl of Life — Shortlist</div><div class="tile-sub">Berlin Commercial 2025</div></div>
+      <div class="tile"><div class="tile-num">[A06]</div><div class="tile-label">New Director of the Year — Nominee</div><div class="tile-sub">Shots Americas Award 2025</div></div>
+      <div class="tile"><div class="tile-num">[A07]</div><div class="tile-label">Best Emerging Filmmaker — Winner</div><div class="tile-sub">One Club One Screen 2024</div></div>
+      <div class="tile"><div class="tile-num">[A08]</div><div class="tile-label">Best Experimental Film — Winner</div><div class="tile-sub">One Club One Screen 2024</div></div>
+      <div class="tile"><div class="tile-num">[A09]</div><div class="tile-label">Passion Project — Shortlist</div><div class="tile-sub">Young Director Award 2024</div></div>
+      <div class="tile"><div class="tile-num">[A10]</div><div class="tile-label">Motion/Film Craft, Passion Project — Bronze Cube</div><div class="tile-sub">ADC Awards 2024</div></div>
+      <div class="tile"><div class="tile-num">[A11]</div><div class="tile-label">Bowl of Life</div><div class="tile-sub">NOWNESS Picks</div></div>
+      <div class="tile"><div class="tile-num">[A12]</div><div class="tile-label">Passion Project, Best Cinematography — Shortlist</div><div class="tile-sub">Berlin Commercial 2024</div></div>
+      <div class="tile"><div class="tile-num">[A13]</div><div class="tile-label">Passion Project, Best Direction — Official Selection</div><div class="tile-sub">Berlin Commercial 2024</div></div>
+      <div class="tile"><div class="tile-num">[A14]</div><div class="tile-label">Best Sport Film</div><div class="tile-sub">Santa Monica International Film Awards</div></div>
+      <div class="tile"><div class="tile-num">[A15]</div><div class="tile-label">Best Skateboard Film</div><div class="tile-sub">Mountain &amp; Adventure Film Festival</div></div>
+      <div class="tile"><div class="tile-num">[A16]</div><div class="tile-label">Official Selection</div><div class="tile-sub">Tokyo Shorts</div></div>
+      <div class="tile"><div class="tile-num">[A17]</div><div class="tile-label">Official Selection</div><div class="tile-sub">Brussels International Film Festival</div></div>
+      <div class="tile"><div class="tile-num">[A18]</div><div class="tile-label">Official Selection</div><div class="tile-sub">Portuguese Surf Film Festival</div></div>
+      <div class="tile"><div class="tile-num">[A19]</div><div class="tile-label">Official Selection</div><div class="tile-sub">Sport Film Festival Rotterdam</div></div>
+      <div class="tile"><div class="tile-num">[A20]</div><div class="tile-label">Official Selection</div><div class="tile-sub">Los Angeles Cinematography Awards</div></div>
     </div>
 
     <!-- ============= PRESS ============= -->
     <div class="bio-eyebrow">Press</div>
-    <div class="tile-grid">
+    <div class="tile-grid tile-collapse collapsed">
       <a class="tile" href="https://www.oneclub.org/articles/-view/young-guns-23-parker-schmidt/" target="_blank" rel="noopener"><div class="tile-num">[P01]</div><div class="tile-label">Parker Schmidt Interview</div><div class="tile-sub">ADC Young Guns 23</div></a>
       <a class="tile" href="https://theproduced.substack.com/p/shaping-the-bowl-of-life-with-parker" target="_blank" rel="noopener"><div class="tile-num">[P02]</div><div class="tile-label">Reel Talk: Parker Schmidt</div><div class="tile-sub">The Produced</div></a>
       <a class="tile" href="https://www.lbbonline.com/news/the-sweetshop-welcomes-director-parker-schmidt-to-their-asia-roster" target="_blank" rel="noopener"><div class="tile-num">[P03]</div><div class="tile-label">The Sweetshop adds Parker Schmidt to their Asia roster</div><div class="tile-sub">Little Black Book</div></a>
@@ -553,14 +576,14 @@
       <div class="foot-col">
         <div class="foot-eyebrow">Representation</div>
         <div class="foot-rep">
-          <a class="foot-rep-row" href="mailto:charlotte@canadacanada.com"><span>United States</span><span>Canada</span></a>
+          <a class="foot-rep-row" href="mailto:ellie@canadacanada.com"><span>United States</span><span>Canada</span></a>
+          <a class="foot-rep-row" href="mailto:marta.bobic@canadacanada.com"><span>United Kingdom</span><span>Canada</span></a>
           <a class="foot-rep-row" href="mailto:patrick@bwgtbld.tv"><span>Germany</span><span>BWGTBLD</span></a>
           <a class="foot-rep-row" href="mailto:etienne.proux@wanda.fr"><span>France</span><span>Wanda</span></a>
           <a class="foot-rep-row" href="mailto:jencrabb@thesweetshop.tv"><span>Asia</span><span>Sweetshop</span></a>
-          <a class="foot-rep-row" href="mailto:daniel@tarotpictures.se"><span>Scandinavia</span><span>Tarot</span></a>
+          <a class="foot-rep-row" href="mailto:fm@blonde.inc"><span>Scandinavia</span><span>Blonde</span></a>
           <a class="foot-rep-row" href="mailto:cam@prodbydenim.com"><span>Canada</span><span>Denim</span></a>
           <a class="foot-rep-row" href="mailto:Harrison@mojave.productions"><span>Australia</span><span>Mojave</span></a>
-          <a class="foot-rep-row" href="mailto:peter@hovnfilms.com"><span>Austria</span><span>Hovn</span></a>
           <a class="foot-rep-row" href="mailto:scott@equalsmgmt.com"><span>Intl</span><span>Equals Mgmt</span></a>
           <a class="foot-rep-row" href="https://houseofspoils.com/collections/all-prints/artist-parker-schmidt" target="_blank" rel="noopener"><span>Gallery</span><span>House of Spoils</span></a>
         </div>
@@ -692,6 +715,26 @@
         setInterval(tick, 1000);
       }
     })();
+  </script>
+  <script>
+    // Collapse Awards / Press to their first 5 rows with a show-all toggle.
+    document.querySelectorAll('.tile-collapse').forEach(function (grid) {
+      var tiles = grid.querySelectorAll('.tile');
+      if (tiles.length <= 5) { grid.classList.remove('collapsed'); return; }
+      var btn = document.createElement('button');
+      btn.className = 'tile-more';
+      var setLabel = function () {
+        btn.textContent = grid.classList.contains('collapsed')
+          ? '[ + ]\u2002Show all (' + tiles.length + ')'
+          : '[ \u2013 ]\u2002Show fewer';
+      };
+      setLabel();
+      btn.addEventListener('click', function () {
+        grid.classList.toggle('collapsed');
+        setLabel();
+      });
+      grid.appendChild(btn);
+    });
   </script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
   <script>window.POINTCLOUD_MODE = 'background';</script>

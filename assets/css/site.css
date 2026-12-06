@@ -234,7 +234,7 @@ body.page-bio #nav-bio {
   max-width: 720px;
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.35s ease-out;
+  transition: opacity 0.15s ease-out;
   z-index: 5;
 }
 #thumb-wrap.visible {
@@ -247,7 +247,8 @@ body.page-bio #nav-bio {
   aspect-ratio: 16 / 9;
   cursor: pointer;
 }
-#thumb-img {
+#thumb-img,
+#thumb-video {
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -256,7 +257,14 @@ body.page-bio #nav-bio {
   background: #050505;
   transition: filter 0.2s;
 }
-#thumb-link:hover #thumb-img { filter: brightness(1.08); }
+#thumb-video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: none;
+}
+#thumb-link:hover #thumb-img,
+#thumb-link:hover #thumb-video { filter: brightness(1.08); }
 
 #thumb-link .bracket {
   position: absolute;
