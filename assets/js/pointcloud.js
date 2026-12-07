@@ -1241,6 +1241,13 @@
       row.addEventListener('click', function () {
         noteInteraction();
         var idx = parseInt(row.dataset.idx, 10);
+        // Already focused (or flying) on this project — hover-to-fly gets
+        // pointer users here before they can click — so the click enters
+        // the project. On touch: first tap flies, second tap enters.
+        if (currentState === idx + 1 || targetState === idx + 1) {
+          window.location.href = PROJECT_URLS[idx];
+          return;
+        }
         startTransition(idx + 1);
       });
     });
